@@ -10,17 +10,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luissaenz-git.github.io/oursteinsgate_lw/">
 <meta property="og:image" content="https://luissaenz-git.github.io/oursteinsgate_lw/fotos/compartir.jpg">
-<meta name="theme-color" content="#0e1d38">
-<link rel="preload" as="image" href="fotos/portada1.webp" type="image/webp">
+<meta name="theme-color" content="#0a0a23">
+<link rel="preload" as="image" href="fotos/portada.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Nixie+One&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0e1d38; --navy-2:#162a4f; --navy-3:#1d3561;
+    /* azules anteriores: marino #0e1d38 · índigo #070738 */
+    --navy:#0a0a23; --navy-2:#101033; --navy-3:#14143f; --navy-rgb:10,10,35;
     --crema:#f6f0e4; --crema-2:#ede3d0;
     --oro:#c9a66b; --oro-2:#e2c79a; --oro-osc:#9a7a42;
-    --tinta:#1a2b4a; --tinta-2:#55617a;
+    --tinta:#1a1a4d; --tinta-2:#5a5a80;
     --radio:38px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -67,8 +68,11 @@
   .oscuro .etiqueta{color:var(--oro)} .claro .etiqueta{color:var(--oro-osc)}
   .nombre{font-size:22px;line-height:1.45}
   .pendiente{font-style:italic;opacity:.6;border-bottom:1px dashed currentColor}
-  .dos-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media (max-width:360px){.dos-col{grid-template-columns:1fr}}
+  /* padres: las dos columnas comparten filas, así la etiqueta y cada nombre quedan siempre a la misma altura */
+  .dos-col{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--filas,3),auto);column-gap:12px}
+  .dos-col>div,.dos-col>div>div{display:contents}
+  .dos-col .etiqueta{align-self:end;text-wrap:balance}
+  @media (max-width:380px){.dos-col .nombre{font-size:19px}}
 
   /* ramita decorativa */
   .ramita{display:block;margin:12px auto 0;width:84px;height:19px}
@@ -82,7 +86,7 @@
   /* íconos en círculo */
   .circulo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;flex:0 0 auto}
   .circulo svg{width:26px;height:26px}
-  .claro .circulo{background:var(--navy);color:var(--crema);box-shadow:0 0 0 4px rgba(14,29,56,.08)}
+  .claro .circulo{background:var(--navy);color:var(--crema);box-shadow:0 0 0 4px rgba(var(--navy-rgb),.08)}
   .oscuro .circulo{border:1px solid var(--oro);color:var(--oro-2)}
   .circulo svg{fill:currentColor}
 
@@ -102,16 +106,17 @@
   .reveal.visible{opacity:1;transform:none}
 
   /* ================= PORTADA ================= */
-  .portada{padding:40px 0 84px}
+  .portada{padding:0 0 84px}
   .monograma{display:flex;align-items:center;justify-content:center;gap:2px;font-weight:300;font-size:40px;color:var(--oro-2);letter-spacing:.04em}
   .monograma .barra{width:1px;height:42px;background:var(--oro);transform:rotate(25deg);margin:0 8px}
-  .portada .pre{padding:0 14px;font-size:15px;letter-spacing:.3em;line-height:1.3;color:#d9d1c2}
+  .portada .pre{position:absolute;left:0;right:0;top:38px;z-index:2;padding:0 14px;font-size:15px;letter-spacing:.3em;line-height:1.3;color:#efe8da;
+    text-shadow:0 2px 14px rgba(4,4,32,.65),0 0 2px rgba(4,4,32,.45)}
   .portada .pre .pre-a{display:block}
   .portada .pre .pre-b{display:block;margin-top:8px;font-size:clamp(24px,7.6vw,32px);letter-spacing:.14em;font-weight:500;
-    color:var(--oro-2);text-shadow:0 0 18px rgba(226,199,154,.35)}
-  .hero{position:relative;margin-top:18px;overflow:hidden}
-  .nombres{position:absolute;left:0;right:0;top:64px;z-index:2;font-weight:300;line-height:1;color:var(--crema);
-    text-shadow:0 2px 18px rgba(8,16,34,.6),0 0 2px rgba(8,16,34,.4)}
+    color:var(--oro-2);text-shadow:0 2px 14px rgba(4,4,32,.6),0 0 18px rgba(226,199,154,.35)}
+  .hero{position:relative;overflow:hidden}
+  .nombres{position:absolute;left:0;right:0;top:150px;z-index:2;font-weight:300;line-height:1;color:var(--crema);
+    text-shadow:0 2px 18px rgba(4,4,32,.6),0 0 2px rgba(4,4,32,.4)}
   .nombres>span{display:block;font-size:58px;letter-spacing:.08em;text-transform:uppercase}
   .nombres .l{display:inline-block}
   .nombres .amp{font-family:"Pinyon Script",cursive;font-size:56px;letter-spacing:0;color:var(--oro-2);margin:4px 0 -2px}
@@ -120,14 +125,18 @@
   .portada .fecha{font-size:24px;letter-spacing:.32em;color:var(--oro-2);font-weight:400}
   .portada .dia{margin-top:6px;font-size:13px;letter-spacing:.38em;color:#cfc5b2}
   .portada .sub{margin:16px auto 0;max-width:300px;font-style:italic;font-size:20px;line-height:1.4;color:#d9d1c2}
-  .foto-arco{position:relative;height:600px;overflow:hidden;
-    border-radius:220px 220px 0 0 / 70px 70px 0 0;border-top:1px solid var(--oro)}
-  .foto-arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;
+  /* --cielo: espacio extra de cielo arriba de la foto (ustedes bajan y las letras quedan sobre el cielo) */
+  .foto-arco{--cielo:0px;position:relative;height:calc(720px + var(--cielo));overflow:hidden}
+  /* ese cielo extra es una copia borrosa de la parte de arriba de la misma foto */
+  .foto-arco .cielo-extra{position:absolute;inset:-40px;background:center top / cover no-repeat;filter:blur(22px) saturate(1.05);display:none}
+  .foto-arco.con-cielo .cielo-extra{display:block}
+  .foto-arco.con-cielo img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 170px);mask-image:linear-gradient(180deg,transparent,#000 170px)}
+  .foto-arco img{position:absolute;left:0;top:var(--cielo);width:100%;height:calc(100% - var(--cielo));object-fit:cover;opacity:0;transition:opacity 1.6s ease;
     animation:kenburns 18s ease-in-out infinite alternate;transform-origin:50% 40%}
   .foto-arco img.activa{opacity:1}
-  /* oscurece arriba (para leer los nombres) y abajo (para fundirse con el fondo) */
+  /* oscurece arriba (para leer el texto y los nombres) y abajo (para fundirse con el fondo) */
   .foto-arco::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(14,29,56,.6) 0%,rgba(14,29,56,.22) 32%,transparent 50%,transparent 66%,rgba(14,29,56,.55) 86%,var(--navy) 100%)}
+    background:linear-gradient(180deg,rgba(var(--navy-rgb),.62) 0%,rgba(var(--navy-rgb),.3) 30%,transparent 50%,transparent 68%,rgba(var(--navy-rgb),.55) 87%,var(--navy) 100%)}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
 
   /* ---- animación de entrada de la portada (al abrir el sobre) ---- */
@@ -158,7 +167,7 @@
   @keyframes amp{0%{opacity:0;transform:scale(.2) rotate(-40deg);filter:blur(6px)}
     60%{opacity:1;transform:scale(1.25) rotate(6deg);filter:none;text-shadow:0 0 26px #e2c79a,0 0 8px #fff3d6}
     100%{opacity:1;transform:none}}
-  @keyframes brilla{0%,100%{text-shadow:0 2px 18px rgba(8,16,34,.6)}50%{text-shadow:0 0 22px rgba(226,199,154,.9),0 0 6px #fff3d6}}
+  @keyframes brilla{0%,100%{text-shadow:0 2px 18px rgba(4,4,32,.6)}50%{text-shadow:0 0 22px rgba(226,199,154,.9),0 0 6px #fff3d6}}
   /* chispas doradas que estallan cuando aparece el "&" */
   .chispas{position:absolute;inset:0;pointer-events:none;z-index:3}
   .chispas i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);background:var(--oro-2);
@@ -190,13 +199,20 @@
     background:currentColor;box-shadow:0 0 6px currentColor;pointer-events:none}
   .espacial .sat.atras{z-index:-1;opacity:.45}
   .espacial .chispa{position:absolute;right:-14px;top:-10px;font-size:13px;font-style:normal;animation:titila 2.4s ease-in-out infinite}
+  /* astronauta chibi flotando junto a "espaciales" (va en la misma línea, así nunca tapa otro texto) */
+  .espacial-grupo{white-space:nowrap}
+  .astro{display:inline-block;width:36px;height:41px;margin:-14px 0 -9px 6px;vertical-align:middle;overflow:visible;pointer-events:none;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));animation:flotar 4.5s ease-in-out infinite}
+  .astro .brazo{transform-box:view-box;transform-origin:21px 44px;animation:saludo 1.6s ease-in-out infinite}
+  @keyframes flotar{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+  @keyframes saludo{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
 
   /* ================= HISTORIA ================= */
   .carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     margin:24px -24px 0;padding:0 24px 4px;scrollbar-width:none}
   .carrusel::-webkit-scrollbar{display:none}
   .carrusel figure{flex:0 0 84%;scroll-snap-align:center;aspect-ratio:4/5;border-radius:120px 120px 8px 8px / 50px 50px 8px 8px;overflow:hidden;
-    box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(201,166,107,.4);cursor:zoom-in;background:#08142a}
+    box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(201,166,107,.4);cursor:zoom-in;background:#05052a}
   .carrusel img{width:100%;height:100%;object-fit:cover;animation:kenburns 16s ease-in-out infinite alternate}
   .carrusel figure:nth-child(2) img{animation-delay:-8s;transform-origin:40% 60%}
   .puntos{display:flex;justify-content:center;gap:8px;margin-top:14px}
@@ -206,13 +222,13 @@
   .video-box{margin:20px auto 0;max-width:320px;border-radius:10px;overflow:hidden;background:#000;
     box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(201,166,107,.4)}
   .video-box video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
-  #visor{position:fixed;inset:0;z-index:60;background:rgba(5,12,25,.95);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+  #visor{position:fixed;inset:0;z-index:60;background:rgba(4,4,26,.95);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
   #visor.abierto{display:flex}
   #visor img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
 
   /* ================= EL GRAN DÍA ================= */
   .cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 6px}
-  .cuenta div{padding:14px 2px 10px;border-radius:10px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(201,166,107,.4),0 8px 18px rgba(14,29,56,.18)}
+  .cuenta div{padding:14px 2px 10px;border-radius:10px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(201,166,107,.4),0 8px 18px rgba(var(--navy-rgb),.18)}
   .cuenta b{display:block;font-size:34px;font-weight:500;color:var(--crema);line-height:1;font-variant-numeric:lining-nums tabular-nums}
   .cuenta b.cambia{animation:sube .5s cubic-bezier(.2,.7,.3,1)}
   @keyframes sube{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
@@ -249,7 +265,7 @@
   .paleta i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.12)}
 
   /* ================= REGALOS ================= */
-  .qr{margin:20px auto 6px;width:230px;padding:14px;background:var(--crema);border-radius:12px;
+  .qr{margin:20px auto 6px;width:min(280px,100%);padding:10px;background:var(--crema);border-radius:12px;
     box-shadow:0 0 0 1px var(--oro),0 0 0 6px rgba(201,166,107,.15),0 14px 34px rgba(0,0,0,.4)}
   .qr-detalle{margin-top:8px;font-size:15px;color:var(--oro-2)}
   .qr img{width:100%;height:auto}
@@ -273,10 +289,34 @@
   /* ================= RSVP + CIERRE ================= */
   .rsvp-txt{margin-top:14px}
   .rsvp-txt b{color:var(--oro-2);font-weight:600}
+  /* tarjeta de confirmación: dorada y con brillo, para que nadie la pase por alto */
+  .rsvp-caja{position:relative;margin:0 -8px;padding:30px 18px 34px;border-radius:24px;
+    background:radial-gradient(ellipse at top,rgba(201,166,107,.18),transparent 70%);animation:auraRsvp 3.2s ease-in-out infinite}
+  .rsvp-caja.destacar{animation:llegaRsvp .9s cubic-bezier(.2,.8,.2,1),auraRsvp 3.2s ease-in-out infinite}
+  @keyframes auraRsvp{0%,100%{box-shadow:inset 0 0 0 1px var(--oro),0 0 0 5px rgba(201,166,107,.1),0 0 26px rgba(201,166,107,.12)}
+    50%{box-shadow:inset 0 0 0 1px var(--oro-2),0 0 0 8px rgba(201,166,107,.18),0 0 56px rgba(226,199,154,.32)}}
+  @keyframes llegaRsvp{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+  .rsvp-importante{display:inline-block;margin-bottom:16px;padding:7px 16px;border-radius:30px;background:var(--oro-2);color:var(--navy);
+    font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .rsvp-quedan{margin-top:12px;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--oro-2)}
+  .rsvp-quedan b{font-size:24px;letter-spacing:0;margin:0 4px;vertical-align:-2px}
+  .btn.latido{padding:15px 24px;font-size:13px;letter-spacing:.12em;white-space:nowrap;animation:latidoBtn 1.8s ease-in-out infinite}
+  @keyframes latidoBtn{0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(226,199,154,.6)}
+    50%{transform:scale(1.05);box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 14px rgba(226,199,154,0)}}
+  /* botón flotante que acompaña al invitado por toda la invitación hasta que llegue a confirmar */
+  .pildora-rsvp{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:41;display:flex;align-items:center;gap:8px;
+    padding:12px 20px;border-radius:40px;max-width:calc(100% - 140px);white-space:nowrap;text-decoration:none;
+    background:linear-gradient(180deg,var(--oro-2),var(--oro));color:var(--navy);font-size:16px;font-weight:700;letter-spacing:.02em;
+    box-shadow:0 8px 22px rgba(0,0,0,.45);transform:translate(-50%,160%);opacity:0;pointer-events:none;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+  .pildora-rsvp.ver{transform:translate(-50%,0);opacity:1;pointer-events:auto;animation:pulsoPildora 2.4s ease-in-out 1s infinite}
+  .pildora-rsvp svg{width:17px;height:17px;fill:currentColor;flex:none}
+  @keyframes pulsoPildora{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 0 rgba(226,199,154,.65)}
+    60%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 14px rgba(226,199,154,0)}}
   .cierre-foto{position:relative;margin:44px -24px 0;height:470px;overflow:hidden;border-radius:230px 230px 0 0 / 80px 80px 0 0;
     border-top:1px solid var(--oro)}
   .cierre-foto img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-  .cierre-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,56,.15) 30%,rgba(14,29,56,.7) 75%,var(--navy) 100%)}
+  .cierre-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--navy-rgb),.15) 30%,rgba(var(--navy-rgb),.7) 75%,var(--navy) 100%)}
   .cierre-foto .sobre-foto{position:absolute;left:0;right:0;bottom:30px;z-index:2}
   .con-amor{font-size:46px;color:var(--oro-2);line-height:1}
   #firma{margin-top:10px;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:var(--crema)}
@@ -319,7 +359,7 @@
   /* ================= FLOTANTES ================= */
   #estrellas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
   .flotante{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;
-    background:rgba(14,29,56,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--oro);color:var(--oro-2);
+    background:rgba(var(--navy-rgb),.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--oro);color:var(--oro-2);
     display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
   .flotante svg{width:22px;height:22px;fill:currentColor}
   #musica{right:16px} #cerrar-sobre{left:16px}
@@ -330,10 +370,12 @@
   .oculto{display:none!important}
   @media (prefers-reduced-motion:reduce){
     .reveal{transform:none;transition:opacity 1.2s ease}
-    .sello,#musica.sonando svg,.foto-arco img,.carrusel img{animation:none}
+    .sello,#musica.sonando svg,.foto-arco img,.carrusel img,.astro,.astro .brazo,.rsvp-caja,.btn.latido,.pildora-rsvp.ver{animation:none}
     .portada *:not(img),.portada.entrar *:not(img){animation:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
     .portada .fugaz,.chispas,.portada .pre-b::before,.portada .pre-b::after{display:none!important}
   }
+
+
 </style>
 </head>
 <body class="locked">
@@ -344,14 +386,17 @@
   <p class="sobre-txt"><b>Tienes una invitación</b>Toca para abrir</p>
 </div>
 
+
+<a class="pildora-rsvp" id="pildora-rsvp" href="#sec-rsvp"><svg aria-hidden="true"><use href="#i-chat"/></svg>Confirmar asistencia</a>
+
 <canvas id="estrellas" aria-hidden="true"></canvas>
 
 <main>
   <!-- ========== 1. PORTADA ========== -->
   <section class="panel oscuro portada" id="portada">
-    <p class="pre caps" id="pre-portada"><span class="pre-a">¡Queremos contarte que</span> <span class="pre-b">nos casamos!</span></p>
     <div class="hero">
       <div class="foto-arco" id="foto-arco"></div>
+      <p class="pre caps" id="pre-portada"><span class="pre-a">¡Estamos muy felices de contarte que</span> <span class="pre-b">nos casamos!</span></p>
       <h1 class="nombres" id="nombres"><span id="nom-1">Wendy</span><span class="amp">&amp;</span><span id="nom-2">Luis</span></h1>
       <i class="fugaz" aria-hidden="true"></i>
       <div class="chispas" id="chispas" aria-hidden="true"></div>
@@ -360,7 +405,7 @@
       <div class="separador"><i></i><svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg><i></i></div>
       <p class="fecha" id="portada-fecha">22 · 01 · 2027</p>
       <p class="dia caps" id="portada-dia">Viernes</p>
-      <p class="sub">y queremos compartir este momento tan especial con ustedes</p>
+      <p class="sub">y queremos compartir este momento tan lindo con ustedes</p>
     </div>
   </section>
 
@@ -384,6 +429,15 @@
         <p class="etiqueta" style="margin-top:30px">Y la guía de nuestros mentores</p>
         <div id="mentores"></div>
       </div>
+    </div>
+
+    <div class="separador" id="sep-padrinos"><i></i><svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg><i></i></div>
+
+    <div class="reveal" id="sec-padrinos">
+      <div class="circulo"><svg><use href="#i-group"/></svg></div>
+      <p class="encabezado">Nuestros padrinos</p>
+      <div id="bloque-anillos"><p class="etiqueta">Padrinos de anillos</p><div id="padrinos-anillos"></div></div>
+      <div id="bloque-torta"><p class="etiqueta">Padrinos de torta</p><div id="madrina-torta"></div></div>
     </div>
   </section>
 
@@ -428,15 +482,6 @@
       <p class="texto" id="programa-nota" style="font-size:15px;margin-top:10px"></p>
     </div>
 
-    <div class="separador" id="sep-padrinos"><i></i><svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg><i></i></div>
-
-    <div class="reveal" id="sec-padrinos">
-      <div class="circulo"><svg><use href="#i-group"/></svg></div>
-      <p class="encabezado">Nuestros padrinos</p>
-      <div id="bloque-anillos"><p class="etiqueta">Padrinos de anillos</p><div id="padrinos-anillos"></div></div>
-      <div id="bloque-torta"><p class="etiqueta">Padrinos de torta</p><div id="madrina-torta"></div></div>
-    </div>
-
     <div class="separador" id="sep-vest"><i></i><svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg><i></i></div>
 
     <div class="reveal" id="sec-vestimenta">
@@ -459,7 +504,7 @@
         <div class="qr"><img id="qr-img" alt="Código QR para regalos"></div>
         <p class="qr-pie">Escanea para contribuir</p>
         <p class="qr-detalle" id="qr-detalle"></p>
-        <a class="btn" id="btn-qr" download="QR-regalo-Wendy-y-Luis.png" style="margin-top:16px">Descargar QR</a>
+        <a class="btn" id="btn-qr" download="QR-regalo-Wendy-y-Luis.jpg" style="margin-top:16px">Descargar QR</a>
       </div>
     </div>
   </section>
@@ -496,12 +541,14 @@
 
   <!-- ========== 7. RSVP + CIERRE ========== -->
   <section class="panel oscuro" id="sec-rsvp" style="padding-bottom:110px">
-    <div class="reveal">
+    <div class="reveal rsvp-caja" id="rsvp-caja">
+      <p class="rsvp-importante">✦ Muy importante ✦</p>
       <p class="encabezado" style="font-size:22px">Confirma tu asistencia</p>
       <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="texto rsvp-txt" id="rsvp-texto"></p>
+      <p class="rsvp-quedan" id="rsvp-quedan"></p>
       <a class="btn lleno" id="btn-rsvp" href="#" target="_blank" rel="noopener" style="margin-top:20px">¡Sí, ahí estaré!</a><br>
-      <a class="btn" id="btn-whatsapp" href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Confirmar por WhatsApp</a>
+      <a class="btn lleno latido" id="btn-whatsapp" href="#" target="_blank" rel="noopener" style="margin-top:14px"><svg><use href="#i-chat"/></svg>Confirmar por WhatsApp</a>
     </div>
 
     <div class="reveal" style="margin-top:50px">
@@ -549,14 +596,14 @@ const CONFIG = {
 
   // ---- Fotos de la portada (se alternan cada 6 segundos) ----
   fotosPortada: [
-    { src: "fotos/propuesta1.webp", pos: "center 78%", alt: "Wendy y Luis en un mirador de La Paz al atardecer" },
-    //{ src: "fotos/portada2.webp", pos: "center 75%", alt: "Wendy y Luis en un mirador de La Paz al atardecer" }
+    // cielo: px de cielo extra arriba de la foto (para que las letras no tapen las caras)
+    { src: "fotos/portada.webp", pos: "60% 50%", cielo: 70, alt: "Wendy y Luis sentados en un mirador de La Paz, con el Illimani de fondo" }
   ],
 
   // ---- Bienvenida ----
   introTexto: "Eres parte de nuestros invitados <span class=\"espacial\">espaciales</span>. Acompáñanos en este momento tan especial e importante para nuestras vidas.",
-  introCita: "El Amor es lo único que puede trascender el tiempo y el espacio. Aún hasta la eternidad.",
-  introCierre: "Somos muy felices de decir que ese Amor es lo que nos ha permitido llegar hasta aquí: el inicio de una nueva historia.",
+  introCita: "El amor es lo único que puede trascender el tiempo y el espacio. Aún hasta la eternidad.",
+  introCierre: "Somos muy felices de decir que ese amor es lo que nos ha permitido llegar hasta aquí: el inicio de una nueva historia.",
 
   // ---- Easter egg (al tocar el medidor de divergencia) ----
   registroLab: "La fase final de la Operación Verthandi comienza. Nuestra victoria está cerca: superamos todas las conspiraciones y nos mantuvimos fieles a nuestras convicciones e ideales. Y al final llegamos al Ragnarök.\n\nAgradezco a mis amigos que lucharon para hacer esta victoria realidad. Los llevo en mi corazón, los quiero, y doy gracias por todos los sacrificios que tuvimos que hacer. Lo que veremos ahora será un nuevo mañana, la utopía, que es la voluntad de Steins;Gate. El mundo será reconstruido.\n\nEl Psy Kongroo.",
@@ -569,9 +616,10 @@ const CONFIG = {
   // ---- Nuestra historia (fotos en la carpeta fotos/) ----
   historiaTexto: "15 de septiembre de 2026, el día que dijo sí.",
   fotos: [
-    { src: "fotos/foto1.webp", pos: "center 45%",  alt: "Wendy y Luis frente a frente" },
+    { src: "fotos/foto4.webp", pos: "center 60%",  alt: "Wendy y Luis abrazados en un mirador de La Paz" },
+    { src: "fotos/foto6.webp", pos: "center 66%",  alt: "Luis cantándole con su guitarra a Wendy frente a un corazón de rosas" },
     { src: "fotos/foto2.webp", pos: "45% center",  alt: "Wendy mostrando su anillo junto a Luis" },
-    { src: "fotos/foto3.webp", pos: "center 60%",  alt: "Luis cantándole con su guitarra a Wendy" }
+    { src: "fotos/foto5.webp", pos: "center 10%",  alt: "Selfie de Luis y Wendy en un mirador de La Paz" }
   ],
   videoTitulo: "El momento",
   video: "fotos/propuesta.mp4",
@@ -595,7 +643,7 @@ const CONFIG = {
     titulo: "Matrimonio en el Templo",
     fechaISO: "2027-01-23T16:00:00-04:00", fechaFinISO: "2027-01-23T18:00:00-04:00",
     diaSemana: "Sábado", diaNum: "23", mes: "Enero", anio: "2027", hora: "4:00 PM",
-    direccion: "Templo de Cochabamba<br>Av. Melchor Urquidi 1500<br>Cochabamba",
+    direccion: "Templo de Cochabamba<br>Av. Melchor Urquidi 1500<br>Zona Norte · Cochabamba",
     mapaURL: "https://www.google.com/maps/search/?api=1&query=Templo%20de%20Cochabamba%20Bolivia&query_place_id=ChIJgQ4l1yN045MRpTJ_xxiZfVc",
     nota: ""
   },
@@ -603,13 +651,13 @@ const CONFIG = {
   // ---- Programa: [hora, actividad, ícono opcional de Material Symbols] ----
   programa: [
     ["16:00", "Ceremonia civil"],
-    ["17:00", "Brindis y fotos"],
+    ["17:00", "Sesión de fotos", "photo_camera"],
     ["18:00", "Recepción"],
     ["18:30", "Vals de los novios"],
     ["19:30", "Cena"],
     ["20:30", "Corte de la torta"],
     ["21:00", "¡A bailar!"],
-    ["00:00", "Despedida"]
+    ["23:30", "Despedida"]
   ],
   programaNota: "",
 
@@ -625,19 +673,20 @@ const CONFIG = {
   fotosTexto: "",
 
   // ---- Regalos ----
-  regalosTexto: "Tu apoyo en esta nueva etapa de nuestras vidas es altamente valorado. Puedes traer un regalo el día de la boda o, si lo prefieres, hacernos un aporte económico simbólico que nos ayudará en gran manera con lo que necesitamos en este nuevo inicio.",
-  qrTexto: "Para tu aporte, puedes escanear este QR:",
+  regalosTexto: "Tu apoyo en esta nueva etapa significa mucho para nosotros. Puedes traer un regalo el día de la boda o, si lo prefieres, hacernos un aporte económico que nos ayudará mucho a empezar nuestro hogar.",
+  qrTexto: "Si deseas hacer un aporte puedes escanear este QR:",
   qrDetalle: "",               // opcional, ej: "Banco Unión · Wendy Cuenca"
-  qrImagen: "qr.png",
+  qrImagen: "fotos/qr-bcp.jpg",
 
   // ---- Confirmación ----
-  rsvpTexto: "Por favor confírmanos tu asistencia hasta el <b>20 de diciembre</b>.",
+  rsvpTexto: "Por favor confírmanos tu asistencia hasta el <b>20 de diciembre</b>. Así podremos reservar tu lugar.",
+  rsvpLimiteISO: "2026-12-20T23:59:00-04:00",  // fecha límite para confirmar (para mostrar "Quedan X días")
   rsvpURL: "",                 // link de Google Form (opcional)
   whatsapp: "59162519648",                // número con código de país, sin + ni espacios. Ej: "59170000000"
   whatsappMensaje: "¡Hola! Confirmo mi asistencia a la boda de Wendy y Luis. Mi nombre es: ",
 
   // ---- Versículo (PENDIENTE) ----
-  cita: "“Y ahora permanecen la fe, la esperanza y el amor, estos tres; pero el mayor de ellos es el amor.”",
+  cita: "“Y ahora permanecen la fe, la esperanza y la caridad, estas tres; pero la mayor de ellas es la caridad.”",
   citaRef: "1 Corintios 13:13",
 
   // ---- Templo ----
@@ -684,17 +733,28 @@ setHTML("portada-dia", CONFIG.diaSemana);
 // fotos de portada que se alternan
 (function(){
   const fotos = CONFIG.fotosPortada || [], arco = $("foto-arco");
-  arco.innerHTML = fotos.map((f, i) => `<img src="${f.src}" alt="${esc(f.alt || "")}" style="object-position:${f.pos || "center"}"${i ? ' loading="lazy"' : ' fetchpriority="high" class="activa"'}>`).join("");
+  arco.innerHTML = '<div class="cielo-extra"></div>' + fotos.map((f, i) => `<img src="${f.src}" alt="${esc(f.alt || "")}" style="object-position:${f.pos || "center"}"${i ? ' loading="lazy"' : ' fetchpriority="high" class="activa"'}>`).join("");
   const imgs = [...arco.querySelectorAll("img")]; let k = 0;
-  if (imgs.length > 1) setInterval(() => { if (document.hidden) return; imgs[k].classList.remove("activa"); k = (k + 1) % imgs.length; imgs[k].classList.add("activa"); }, 6000);
+  if (fotos[0]) ponerCielo(fotos[0].cielo, fotos[0].src);
+  if (imgs.length > 1) setInterval(() => { if (document.hidden) return; imgs[k].classList.remove("activa"); k = (k + 1) % imgs.length; imgs[k].classList.add("activa"); ponerCielo(fotos[k].cielo, fotos[k].src); }, 6000);
 })();
+// agrega "cielo extra" (en px) arriba de la foto de portada
+function ponerCielo(px, src){
+  const arco = $("foto-arco"), c = Math.max(0, +px || 0);
+  arco.style.setProperty("--cielo", c + "px");
+  arco.classList.toggle("con-cielo", c > 0);
+  arco.querySelector(".cielo-extra").style.backgroundImage = c > 0 ? `url("${src}")` : "";
+}
 
 // ---------- Bienvenida y bendición ----------
-// "espaciales": anillo orbital con un satélite que gira alrededor de la palabra
+// "espaciales": anillo orbital con un satélite que gira alrededor de la palabra, y un astronauta chibi flotando
+const ASTRO = '<svg class="astro" viewBox="0 0 64 72" aria-hidden="true"><g fill="#fff" stroke="#6e5326" stroke-width="1.6"><rect x="23" y="58" width="8" height="11" rx="4"/><rect x="33" y="58" width="8" height="11" rx="4"/><rect x="41" y="42" width="8" height="14" rx="4" transform="rotate(-25 45 44)"/><g class="brazo"><rect x="11" y="30" width="8" height="16" rx="4" transform="rotate(30 15 44)"/></g><rect x="20" y="40" width="24" height="22" rx="9"/></g><rect x="27" y="47" width="10" height="7" rx="2" fill="#c9a66b"/><circle cx="30" cy="50.5" r="1.2" fill="#f6f0e4"/><circle cx="34" cy="50.5" r="1.2" fill="#e05a6e"/><line x1="32" y1="6" x2="32" y2="1.5" stroke="#6e5326" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="2" r="2.4" fill="#c9a66b"/><circle cx="32" cy="24" r="19" fill="#fff" stroke="#6e5326" stroke-width="1.7"/><rect x="18" y="15" width="28" height="19" rx="9.5" fill="#14143f"/><ellipse cx="26.5" cy="24" rx="2.3" ry="3" fill="#fff"/><ellipse cx="37.5" cy="24" rx="2.3" ry="3" fill="#fff"/><circle cx="27.3" cy="22.8" r=".9" fill="#14143f"/><circle cx="38.3" cy="22.8" r=".9" fill="#14143f"/><ellipse cx="22.5" cy="29" rx="2.2" ry="1.2" fill="#ff9bb0" opacity=".7"/><ellipse cx="41.5" cy="29" rx="2.2" ry="1.2" fill="#ff9bb0" opacity=".7"/><path d="M29.5 28.5q2.5 2.2 5 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M21.5 20q2-3.6 6.5-4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg>';
 function orbitar(){
   document.querySelectorAll(".espacial").forEach(el => {
     if (el.dataset.ok) return; el.dataset.ok = 1;
     el.insertAdjacentHTML("beforeend", '<i class="anillo"></i><i class="sat"></i><i class="chispa" aria-hidden="true">✦</i>');
+    const grupo = document.createElement("span"); grupo.className = "espacial-grupo";
+    el.before(grupo); grupo.append(el); grupo.insertAdjacentHTML("beforeend", ASTRO);
     const sat = el.querySelector(".sat"), rot = -12 * Math.PI / 180; let t = Math.random() * 6;
     (function mover(){
       const a = el.offsetWidth * .62, b = el.offsetHeight * .75;
@@ -713,10 +773,10 @@ CONFIG.introCita ? setHTML("intro-cita", CONFIG.introCita) : ocultar("bloque-cit
 setHTML("intro-cierre", CONFIG.introCierre || "");
 listaNombres("padres-novia", CONFIG.padresNovia);
 listaNombres("padres-novio", CONFIG.padresNovio);
+document.querySelector(".dos-col").style.setProperty("--filas", 1 + Math.max(CONFIG.padresNovia.length, CONFIG.padresNovio.length));
 CONFIG.mentores.length ? listaNombres("mentores", CONFIG.mentores) : ocultar("bloque-mentores");
 
 // ---------- Eventos (ceremonia civil + templo) ----------
-const fCal = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const plano = t => t.replace(/<br>/g, ", ").replace(/·/g, ",");
 const eventos = [
   { titulo: CONFIG.eventoTitulo, fechaISO: CONFIG.fechaISO, fechaFinISO: CONFIG.fechaFinISO, diaSemana: CONFIG.diaSemana, diaNum: CONFIG.diaNum,
@@ -726,15 +786,13 @@ const eventos = [
 $("eventos").innerHTML = eventos.map(ev => {
   const dir = plano(ev.direccion);
   const mapa = ev.mapaURL || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir);
-  const cal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.titulo + " · " + CONFIG.firma) +
-    "&dates=" + fCal(ev.fechaISO) + "/" + fCal(ev.fechaFinISO) + "&location=" + encodeURIComponent(dir);
   const ic = ev.icono === "templo" ? '<svg class="templo-ic"><use href="#i-templo"/></svg>' : `<svg><use href="#i-${ev.icono}"/></svg>`;
   return `<div class="evento reveal"><div class="circulo">${ic}</div><div>
     <h3>${ev.titulo}</h3><p class="hora">${ev.hora}</p>
     <p class="fecha-ev">${ev.diaSemana} ${ev.diaNum} de ${ev.mes.toLowerCase()} de ${ev.anio}</p>
     <p class="lugar">${ev.direccion}</p>
     ${ev.nota ? `<p class="lugar" style="font-style:italic">${ev.nota}</p>` : ""}
-    <div class="btns"><a class="btn" href="${mapa}" target="_blank" rel="noopener"><svg><use href="#i-location_on"/></svg>Ver ubicación</a><a class="btn linea" href="${cal}" target="_blank" rel="noopener"><svg><use href="#i-calendar_month"/></svg>Agendar</a></div>
+    <div class="btns"><a class="btn" href="${mapa}" target="_blank" rel="noopener"><svg><use href="#i-location_on"/></svg>Ver ubicación</a></div>
   </div></div>`;
 }).join("");
 
@@ -780,6 +838,26 @@ CONFIG.temploTexto ? setHTML("templo-texto", CONFIG.temploTexto) : ocultar("sec-
 setHTML("rsvp-texto", CONFIG.rsvpTexto);
 CONFIG.rsvpURL ? ($("btn-rsvp").href = CONFIG.rsvpURL) : ocultar("btn-rsvp");
 CONFIG.whatsapp ? ($("btn-whatsapp").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.whatsappMensaje)) : ocultar("btn-whatsapp");
+// "Quedan X días para confirmar"
+(function(){
+  const dias = Math.ceil((new Date(CONFIG.rsvpLimiteISO) - Date.now()) / 864e5);
+  if (!CONFIG.rsvpLimiteISO || !(dias > 0)) return ocultar("rsvp-quedan");
+  setHTML("rsvp-quedan", dias === 1 ? "¡Hoy es el último día para confirmar!" : `Quedan<b>${dias}</b>días para confirmar`);
+})();
+// botón flotante "Confirmar asistencia": aparece al bajar y se esconde cuando ya se ve la tarjeta de confirmación
+(function(){
+  const p = $("pildora-rsvp"), caja = $("rsvp-caja");
+  if (!CONFIG.whatsapp && !CONFIG.rsvpURL) return p.remove();
+  let enVista = false;
+  const actualizar = () => p.classList.toggle("ver", !document.body.classList.contains("locked") && scrollY > innerHeight * .6 && !enVista);
+  new IntersectionObserver(([e]) => { enVista = e.isIntersecting; actualizar(); }, { threshold: .2 }).observe(caja);
+  addEventListener("scroll", actualizar, { passive: true });
+  p.addEventListener("click", e => {
+    e.preventDefault();
+    caja.scrollIntoView({ behavior: reducir ? "auto" : "smooth", block: "center" });
+    caja.classList.remove("destacar"); void caja.offsetWidth; caja.classList.add("destacar");
+  });
+})();
 setHTML("cierre", CONFIG.cierre);
 
 // ---------- Historia: carrusel, visor y video ----------
@@ -991,6 +1069,8 @@ function cerrar(){
 $("sobre").addEventListener("click", abrir);
 $("sobre").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") abrir(); });
 $("cerrar-sobre").addEventListener("click", cerrar);
+
+
 </script>
 </body>
 </html>
